@@ -1,0 +1,460 @@
+<style>
+  .enquire-form {
+    --navy: #111c34;
+    --text: #273047;
+    --muted-gold: #ada189;
+    --border: #ffffff;
+    --white: #ffffff;
+  }
+
+  .enquire-form,
+  .enquire-form * {
+    box-sizing: border-box;
+  }
+
+  .enquire-form .hs-form,
+  .enquire-form form.hs-form,
+  .enquire-form form.hs-form-private {
+    width: 100% !important;
+    max-width: 1124px !important;
+    margin: 0 auto !important;
+    padding: 52px 24px 80px !important;
+    border: 0 !important;
+    background: transparent !important;
+    font-family: Arial, Helvetica, sans-serif !important;
+  }
+
+  .enquire-form .hs-form fieldset {
+    display: flex !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    margin: 0 0 16px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    gap: 20px !important;
+  }
+
+  .enquire-form .hs-form fieldset.form-columns-0 {
+    display: block !important;
+    margin: 0 0 44px !important;
+  }
+
+  .enquire-form .hs-form fieldset.form-columns-1 {
+    display: block !important;
+  }
+
+  .enquire-form .hs-form fieldset.form-columns-2 .hs-form-field {
+    width: calc(50% - 10px) !important;
+    max-width: calc(50% - 10px) !important;
+    float: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .enquire-form .hs-form fieldset.form-columns-1 .hs-form-field {
+    width: 100% !important;
+    max-width: 100% !important;
+    float: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .enquire-form .hs-form .hs-form-field,
+  .enquire-form .hs-form .field,
+  .enquire-form .hs-form .input {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .enquire-form .hs-form .hs-form-field > label,
+  .enquire-form .hs-form .hs-field-desc {
+    display: none !important;
+  }
+
+  .enquire-form .hs-richtext,
+  .enquire-form .hs-main-font-element {
+    max-width: 880px !important;
+    margin: 0 auto !important;
+    color: #ffffff !important;
+    text-align: center !important;
+    font-family: Arial, Helvetica, sans-serif !important;
+  }
+
+  .enquire-form .hs-richtext p:first-child {
+    margin: 0 0 22px !important;
+    color: #ffffff !important;
+    font-size: 14px !important;
+    line-height: 1.2 !important;
+    font-weight: 700 !important;
+    letter-spacing: 1.8px !important;
+    text-transform: uppercase !important;
+  }
+
+  .enquire-form .hs-richtext h1,
+  .enquire-form .hs-richtext h2 {
+    margin: 0 0 24px !important;
+    color: #ffffff !important;
+    font-family: Georgia, "Times New Roman", serif !important;
+    font-size: clamp(48px, 5vw, 64px) !important;
+    line-height: 1 !important;
+    font-weight: 400 !important;
+    letter-spacing: -0.04em !important;
+    text-transform: none !important;
+  }
+
+  .enquire-form .hs-richtext p:last-child {
+    margin: 0 auto !important;
+    max-width: 760px !important;
+    color: #ffffff !important;
+    font-size: 16px !important;
+    line-height: 1.35 !important;
+    font-weight: 400 !important;
+  }
+
+  .enquire-form .hs-input,
+  .enquire-form input.hs-input,
+  .enquire-form textarea.hs-input,
+  .enquire-form select.hs-input {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    min-height: 50px !important;
+    margin: 0 !important;
+    padding: 14px 20px !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 0 !important;
+    background-color: var(--white) !important;
+    color: var(--text) !important;
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: 17px !important;
+    line-height: 1.2 !important;
+    font-weight: 400 !important;
+    box-shadow: none !important;
+    outline: none !important;
+    appearance: none !important;
+    -webkit-appearance: none !important;
+  }
+
+  .enquire-form textarea.hs-input,
+  .enquire-form textarea.hs-fieldtype-textarea {
+    display: block !important;
+    min-height: 250px !important;
+    resize: vertical !important;
+    padding-top: 20px !important;
+  }
+
+  .enquire-form .hs-input::placeholder {
+    color: var(--text) !important;
+    opacity: 1 !important;
+  }
+
+  .enquire-form .hs-input:focus {
+    border-color: var(--text) !important;
+  }
+
+  .enquire-form .hs-fieldtype-select .input {
+    position: relative !important;
+  }
+
+  .enquire-form .hs-fieldtype-select .input::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 24px;
+    width: 10px;
+    height: 10px;
+    border-right: 1px solid var(--muted-gold);
+    border-bottom: 1px solid var(--muted-gold);
+    transform: translateY(-65%) rotate(45deg);
+    pointer-events: none;
+  }
+
+  .enquire-form .hs-fieldtype-select select.hs-input {
+    padding-right: 52px !important;
+  }
+
+  .enquire-form .hs-error-msgs {
+    margin: 8px 0 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+  }
+
+  .enquire-form .hs-error-msgs label,
+  .enquire-form .hs-error-msg {
+    display: block !important;
+    color: #ffffff !important;
+    font-size: 13px !important;
+    line-height: 1.3 !important;
+  }
+
+  .enquire-form .hs_submit,
+  .enquire-form .hs-submit {
+    width: 100% !important;
+    margin: 72px 0 0 !important;
+    padding: 0 !important;
+    text-align: center !important;
+  }
+
+  .enquire-form .hs_submit .actions,
+  .enquire-form .hs-submit .actions {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    text-align: center !important;
+  }
+
+  .enquire-form .hs-button,
+  .enquire-form input[type="submit"].hs-button,
+  .enquire-form input[type="submit"].primary {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: auto !important;
+    min-width: 176px !important;
+    min-height: 44px !important;
+    margin: 0 auto !important;
+    padding: 13px 34px !important;
+    border: 2px solid #ffffff !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: #ffffff !important;
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: 13px !important;
+    line-height: 1 !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.6px !important;
+    text-transform: uppercase !important;
+    text-shadow: none !important;
+    cursor: pointer !important;
+    box-shadow: none !important;
+    transition: background-color 0.2s ease, color 0.2s ease !important;
+  }
+
+  .enquire-form .hs-button:hover,
+  .enquire-form .hs-button:focus,
+  .enquire-form input[type="submit"].hs-button:hover,
+  .enquire-form input[type="submit"].hs-button:focus {
+    background-color: #ffffff !important;
+    color: var(--muted-gold) !important;
+  }
+
+  .enquire-form .hs_development_interested_in,
+  .enquire-form .hs-form__field-development_interested_in,
+  .enquire-form .hs-form__field.hs-form__field-development_interested_in {
+    display: none !important;
+  }
+
+  @media (max-width: 991px) {
+    .enquire-form .hs-form,
+    .enquire-form form.hs-form,
+    .enquire-form form.hs-form-private {
+      max-width: 760px !important;
+      padding: 44px 20px 68px !important;
+    }
+
+    .enquire-form .hs-richtext h1,
+    .enquire-form .hs-richtext h2 {
+      font-size: 56px !important;
+    }
+
+    .enquire-form .hs-richtext p:last-child {
+      max-width: 720px !important;
+      font-size: 16px !important;
+    }
+
+    .enquire-form .hs-form fieldset {
+      gap: 18px !important;
+      margin-bottom: 16px !important;
+    }
+
+    .enquire-form .hs-form fieldset.form-columns-2 .hs-form-field {
+      width: calc(50% - 9px) !important;
+      max-width: calc(50% - 9px) !important;
+    }
+
+    .enquire-form .hs-input,
+    .enquire-form input.hs-input,
+    .enquire-form textarea.hs-input,
+    .enquire-form select.hs-input {
+      min-height: 52px !important;
+      padding: 15px 20px !important;
+      font-size: 16px !important;
+    }
+
+    .enquire-form textarea.hs-input,
+    .enquire-form textarea.hs-fieldtype-textarea {
+      min-height: 230px !important;
+    }
+
+    .enquire-form .hs_submit,
+    .enquire-form .hs-submit {
+      margin-top: 54px !important;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .enquire-form .hs-form,
+    .enquire-form form.hs-form,
+    .enquire-form form.hs-form-private {
+      max-width: 100% !important;
+      padding: 38px 16px 54px !important;
+    }
+
+    .enquire-form .hs-form fieldset,
+    .enquire-form .hs-form fieldset.form-columns-1,
+    .enquire-form .hs-form fieldset.form-columns-2 {
+      display: block !important;
+      width: 100% !important;
+      margin: 0 0 14px !important;
+      padding: 0 !important;
+    }
+
+    .enquire-form .hs-form fieldset.form-columns-0 {
+      margin-bottom: 32px !important;
+    }
+
+    .enquire-form .hs-form fieldset.form-columns-2 .hs-form-field,
+    .enquire-form .hs-form fieldset.form-columns-1 .hs-form-field,
+    .enquire-form .hs-form .hs-form-field {
+      display: block !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      float: none !important;
+      clear: both !important;
+      margin: 0 0 14px !important;
+      padding: 0 !important;
+    }
+
+    .enquire-form .hs-form fieldset .hs-form-field:last-child {
+      margin-bottom: 0 !important;
+    }
+
+    .enquire-form .hs-richtext,
+    .enquire-form .hs-main-font-element {
+      max-width: 100% !important;
+    }
+
+    .enquire-form .hs-richtext p:first-child {
+      margin-bottom: 16px !important;
+      font-size: 13px !important;
+      letter-spacing: 1.6px !important;
+    }
+
+    .enquire-form .hs-richtext h1,
+    .enquire-form .hs-richtext h2 {
+      margin-bottom: 20px !important;
+      font-size: 42px !important;
+      line-height: 1 !important;
+    }
+
+    .enquire-form .hs-richtext p:last-child {
+      max-width: 100% !important;
+      font-size: 15px !important;
+      line-height: 1.42 !important;
+    }
+
+    .enquire-form .hs-input,
+    .enquire-form input.hs-input,
+    .enquire-form textarea.hs-input,
+    .enquire-form select.hs-input {
+      width: 100% !important;
+      max-width: 100% !important;
+      min-height: 52px !important;
+      padding: 14px 18px !important;
+      font-size: 16px !important;
+      line-height: 1.2 !important;
+    }
+
+    .enquire-form textarea.hs-input,
+    .enquire-form textarea.hs-fieldtype-textarea {
+      min-height: 210px !important;
+      padding-top: 18px !important;
+    }
+
+    .enquire-form .hs_submit,
+    .enquire-form .hs-submit {
+      margin-top: 40px !important;
+    }
+
+    .enquire-form .hs-button,
+    .enquire-form input[type="submit"].hs-button,
+    .enquire-form input[type="submit"].primary {
+      width: 100% !important;
+      max-width: 220px !important;
+      min-width: 0 !important;
+      min-height: 44px !important;
+      padding: 14px 28px !important;
+      font-size: 13px !important;
+    }
+  }
+
+  @media (max-width: 479px) {
+    .enquire-form .hs-form,
+    .enquire-form form.hs-form,
+    .enquire-form form.hs-form-private {
+      padding: 34px 14px 48px !important;
+    }
+
+    .enquire-form .hs-richtext h1,
+    .enquire-form .hs-richtext h2 {
+      font-size: 36px !important;
+    }
+
+    .enquire-form .hs-richtext p:last-child {
+      font-size: 14px !important;
+    }
+
+    .enquire-form .hs-input,
+    .enquire-form input.hs-input,
+    .enquire-form textarea.hs-input,
+    .enquire-form select.hs-input {
+      min-height: 50px !important;
+      padding: 13px 16px !important;
+      font-size: 15px !important;
+    }
+
+    .enquire-form textarea.hs-input,
+    .enquire-form textarea.hs-fieldtype-textarea {
+      min-height: 190px !important;
+    }
+  }
+</style>
+
+<div class="enquire-form">
+  <script charset="utf-8" type="text/javascript" src="//js-eu1.hsforms.net/forms/embed/v2.js"></script>
+  <script>
+    hbspt.forms.create({
+      portalId: "148226292",
+      formId: "bc2d21b8-94fa-4c45-962d-a6649a8d2d0e",
+      region: "eu1",
+      onFormReady: function ($form) {
+        var titleEl = document.querySelector(".development-overview__title");
+        var developmentValue = "";
+
+        if (titleEl) {
+          developmentValue = titleEl.textContent.replace(/\s+/g, " ").trim();
+        }
+
+        if (!developmentValue) return;
+
+        var formEl = $form && $form[0]
+          ? $form[0]
+          : document.querySelector('.enquire-form form[data-form-id="bc2d21b8-94fa-4c45-962d-a6649a8d2d0e"]');
+
+        if (!formEl) return;
+
+        var field = formEl.querySelector('[name="development_interested_in"]');
+        if (!field) return;
+
+        field.value = developmentValue;
+        field.dispatchEvent(new Event("input", { bubbles: true }));
+        field.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+    });
+  </script>
+</div>
